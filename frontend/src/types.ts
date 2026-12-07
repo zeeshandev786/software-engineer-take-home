@@ -33,6 +33,11 @@ export type Customer = {
   name: string
 }
 
+export type PublishedPrice = {
+  entity: Entity
+  price: Money
+}
+
 // Shape returned by GET /api/catalogue-items, with the joined documents.
 export type CatalogueItem = {
   _id: string
@@ -51,4 +56,8 @@ export type CatalogueItem = {
   product: Product | null
   supplier: Supplier | null
   customer: Customer | null
+  /** Published price in each entity the item is sold in. */
+  prices: PublishedPrice[]
+  /** True if this item is the market maker for its product. */
+  isMarketMaker: boolean
 }

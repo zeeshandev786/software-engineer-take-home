@@ -30,6 +30,9 @@ function App() {
             <th>Cost</th>
             <th>Margin %</th>
             <th>Disabled</th>
+            <th>UK price</th>
+            <th>US price</th>
+            <th>Market maker</th>
           </tr>
         </thead>
         <tbody>
@@ -44,6 +47,9 @@ function App() {
               <td>{formatMoney(item.cost)}</td>
               <td>{item.margin ?? '-'}</td>
               <td>{item.disabled ? 'Yes' : 'No'}</td>
+              <td>{formatMoney(item.prices.find(p => p.entity === 'UK')?.price ?? null)}</td>
+              <td>{formatMoney(item.prices.find(p => p.entity === 'US')?.price ?? null)}</td>
+              <td>{item.isMarketMaker ? 'Yes' : 'No'}</td>
             </tr>
           ))}
         </tbody>
