@@ -95,7 +95,7 @@ catalogueItemsRouter.patch('/:id', (req, res) => {
  */
 catalogueItemsRouter.post('/import', (req, res) => {
   const { rows } = (req.body ?? {}) as { rows?: unknown };
-
+console.log(rows,'rows____________')
   if (!Array.isArray(rows)) {
     res.status(400).json({ error: '`rows` must be an array' });
     return;

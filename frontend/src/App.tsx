@@ -1,61 +1,131 @@
-import { useQuery } from '@tanstack/react-query'
-import { fetchCatalogueItems } from './api'
-import { formatMoney } from './helpers'
 
-function App() {
-  const { data: items, isPending, error } = useQuery({
-    queryKey: ['catalogue-items'],
-    queryFn: fetchCatalogueItems,
-  })
+import axios from 'axios';
+import React, { useEffect, useState } from 'react';
 
-  if (isPending) {
-    return <p>Loading...</p>
-  }
-  if (error) {
-    return <p>Something went wrong: {error.message}</p>
-  }
+const App = () => {
+  const [catalogueItems, setCatalogueItems] = useState([]);
+
+  console.log(catalogueItems, 'catalogueItems____________');
+
+  useEffect(() => {
+    const fetchCatalogueItems = async () => {
+      try {
+        const payload = {
+          rows: [
+            {
+              productId: 'p01',
+              supplierId: 's01',
+              cost: { amount: 120, currencyCode: 'EUR' },
+              quantity: 24,
+            },
+            {
+              productId: 'p01',
+              supplierId: 's02',
+              cost: { amount: 105, currencyCode: 'EUR' },
+              quantity: 12,
+            },
+            {
+              productId: 'p02',
+              supplierId: 's01',
+              cost: { amount: 200, currencyCode: 'EUR' },
+              quantity: 6,
+            },
+            {
+              productId: 'p02',
+              supplierId: 's03',
+              cost: { amount: 185, currencyCode: 'EUR' },
+              quantity: 10,
+            },
+            {
+              productId: 'p03',
+              supplierId: 's04',
+              cost: { amount: 42, currencyCode: 'EUR' },
+              quantity: 30,
+            },
+            {
+              productId: 'p04',
+              supplierId: 's02',
+              cost: { amount: 75, currencyCode: 'EUR' },
+              quantity: 20,
+            },
+            {
+              productId: 'p04',
+              supplierId: 's03',
+              cost: { amount: 70, currencyCode: 'EUR' },
+              quantity: 15,
+            },
+            {
+              productId: 'p05',
+              supplierId: 's01',
+              cost: { amount: 160, currencyCode: 'EUR' },
+              quantity: 8,
+            },
+            {
+              productId: 'p05',
+              supplierId: 's05',
+              cost: { amount: 110, currencyCode: 'GBP' },
+              quantity: 5,
+            },
+            {
+              productId: 'p06',
+              supplierId: 's02',
+              cost: { amount: 55, currencyCode: 'EUR' },
+              quantity: 40,
+            },
+            {
+              productId: 'p07',
+              supplierId: 's04',
+              cost: { amount: 90, currencyCode: 'EUR' },
+              quantity: 18,
+            },
+            {
+              productId: 'p07',
+              supplierId: 's07',
+              cost: { amount: 85, currencyCode: 'EUR' },
+              quantity: 10,
+            },
+            {
+              productId: 'p08',
+              supplierId: 's02',
+              cost: { amount: 330, currencyCode: 'EUR' },
+              quantity: 2,
+            },
+            {
+              productId: 'p10',
+              supplierId: 's01',
+              cost: { amount: 45, currencyCode: 'EUR' },
+              quantity: 50,
+            },
+            {
+              productId: 'p10',
+              supplierId: 's03',
+              cost: { amount: 40, currencyCode: 'EUR' },
+              quantity: 25,
+            },
+          ],
+        };
+
+        const response = await axios.post(
+          '/api/catalogue-items/import',
+          payload
+        );
+
+        setCatalogueItems(response.data.items);
+
+        console.log(response, 'catalogueItems____________1');
+      } catch (error) {
+        console.error('Error importing catalogue items:', error);
+      }
+    };
+
+    fetchCatalogueItems();
+  }, []);
 
   return (
-    <main>
-      <h1>Catalogue items</h1>
-      <table>
-        <thead>
-          <tr>
-            <th>Product</th>
-            <th>Supplier</th>
-            <th>Tier</th>
-            <th>Customer</th>
-            <th>Entity</th>
-            <th>Quantity</th>
-            <th>Cost</th>
-            <th>Margin %</th>
-            <th>Disabled</th>
-            <th>UK price</th>
-            <th>US price</th>
-            <th>Market maker</th>
-          </tr>
-        </thead>
-        <tbody>
-          {items.map(item => (
-            <tr key={item._id}>
-              <td>{item.product ? `${item.product.name} ${item.product.vintage ?? ''}` : item.productId}</td>
-              <td>{item.supplier?.name ?? '-'}</td>
-              <td>{item.supplier?.tier ?? '-'}</td>
-              <td>{item.customer?.name ?? '-'}</td>
-              <td>{item.entity ?? '-'}</td>
-              <td>{item.quantity}</td>
-              <td>{formatMoney(item.cost)}</td>
-              <td>{item.margin ?? '-'}</td>
-              <td>{item.disabled ? 'Yes' : 'No'}</td>
-              <td>{formatMoney(item.prices.find(p => p.entity === 'UK')?.price ?? null)}</td>
-              <td>{formatMoney(item.prices.find(p => p.entity === 'US')?.price ?? null)}</td>
-              <td>{item.isMarketMaker ? 'Yes' : 'No'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </main>
-  )
-}
+    <div>
+      {/* Render catalogue items here */}
+    </div>
+  );
+};
 
-export default App
+export default App;
